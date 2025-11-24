@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import './globals.css';
 import Todos from './Todos';
 import CreateTodo from './CreateTodo';
+import Recipes from './Recipes';
+import CreateRecipe from './CreateRecipe';
 
 const API_URL = 'http://localhost:8000';
 
@@ -15,7 +17,7 @@ export default function App() {
     return (
         <>
             <header>
-                <h1>TODO List</h1>
+                <h1>Recipe List</h1>
             </header>
             <main>
                 <Todos API_URL={API_URL} refreshTrigger={refreshTrigger} />{' '}

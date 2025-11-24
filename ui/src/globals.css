@@ -6,7 +6,7 @@ body {
 }
 
 header {
-    background-color: hotpink;
+    background-color: rgb(50, 80, 170);
     color: black;
     padding: 10px;
     text-align: center;
@@ -22,7 +22,7 @@ main {
     max-width: 600px;
     margin: 30px auto;
     padding: 20px;
-    border: dashed 3px hotpink;
+    border: dashed 3px rgb(50, 80, 170);
 }
 
 ul {
@@ -45,7 +45,7 @@ li {
 span {
     font-weight: bold;
     color: black;
-    background-color: hotpink;
+    background-color: rgb(50, 80, 170);
     padding: 2px 5px;
     border-radius: 5px;
 }
@@ -70,7 +70,7 @@ span {
 
 .form-container button {
     padding: 10px 20px;
-    background-color: hotpink;
+    background-color: rgb(50, 80, 170);
     color: black;
     border: none;
     border-radius: 5px;
@@ -80,12 +80,12 @@ span {
 }
 
 .form-container button:hover {
-    background-color: #ff69b4;
+    background-color: rgb(78, 122, 255);
 }
 
 button {
     padding: 5px 10px;
-    background-color: #ff4444;
+    background-color: rgb(50, 80, 170);
     color: white;
     border: none;
     border-radius: 3px;
