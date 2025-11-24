@@ -35,17 +35,18 @@ export default function Recipes({ API_URL, refreshTrigger }) {
                             )}{' '}
                             {recipe.title}
                             <br />
-                            <p>Ingredients</p>
+                            {'Ingredients'}
                             <br />
                             {recipe.ingredients}
                             <br />
-                            <p>Steps</p>
+                            {'Steps'}
                             <br />
                             {recipe.steps}
                             <br />
-                            <p>Total Cook Time</p>
+                            {'Total Cook Time'}
                             <br />
                             {recipe.cookTime}
+                            {' hours'}
                         </div>
                         {/* Add delete button */}
                         <button onClick={() => deleteRecipe(recipe.id)}>

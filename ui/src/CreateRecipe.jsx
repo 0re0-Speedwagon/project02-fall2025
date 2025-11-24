@@ -46,7 +46,7 @@ export default function CreateRecipe({ API_URL }) {
             />
             <input
                 type="number"
-                placeholder="Cook Time"
+                placeholder="Cook Time (hours)"
                 value={cookTime}
                 onChange={(e) => setCookTime(e.target.value)}
             />
