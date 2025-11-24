@@ -36,19 +36,19 @@ export default function CreateRecipe({ API_URL }) {
                 type="text"
                 placeholder="Ingredients"
                 value={ingredients}
-                onChange={(e) => setDescription(e.target.value)}
+                onChange={(e) => setIngredients(e.target.value)}
             />
             <input
                 type="text"
                 placeholder="Steps"
                 value={steps}
-                onChange={(e) => setDescription(e.target.value)}
+                onChange={(e) => setSteps(e.target.value)}
             />
             <input
                 type="number"
                 placeholder="Cook Time"
                 value={cookTime}
-                onChange={(e) => setDescription(e.target.value)}
+                onChange={(e) => setCookTime(e.target.value)}
             />
             <button type="submit">Create Recipe</button>
         </form>

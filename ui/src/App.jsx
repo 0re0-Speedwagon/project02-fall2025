@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import './globals.css';
-import Todos from './Todos';
-import CreateTodo from './CreateTodo';
 import Recipes from './Recipes';
 import CreateRecipe from './CreateRecipe';
 
@@ -10,7 +8,7 @@ const API_URL = 'http://localhost:8000';
 export default function App() {
     const [refreshTrigger, setRefreshTrigger] = useState(0);
 
-    function refreshTodos() {
+    function refreshRecipes() {
         // Add this function
         setRefreshTrigger((prev) => prev + 1);
     }
@@ -20,11 +18,11 @@ export default function App() {
                 <h1>Recipe List</h1>
             </header>
             <main>
-                <Todos API_URL={API_URL} refreshTrigger={refreshTrigger} />{' '}
+                <Recipes API_URL={API_URL} refreshTrigger={refreshTrigger} />{' '}
                 {/* Add prop */}
-                <CreateTodo
+                <CreateRecipe
                     API_URL={API_URL}
-                    onTodoCreated={refreshTodos}
+                    onRecipeCreated={refreshRecipes}
                 />{' '}
                 {/* Add prop */}
             </main>

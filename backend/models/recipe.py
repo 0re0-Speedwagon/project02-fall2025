@@ -6,7 +6,7 @@ from .base import Base
 
 
 # Your model inherits from Base
-class Recipes(Base):
+class Recipe(Base):
     __tablename__ = "recipes"  # This becomes the table name
 
     id = Column(Integer, primary_key=True, index=True)  # This becomes a column
