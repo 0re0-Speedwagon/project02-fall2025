@@ -15,7 +15,7 @@ export default function Recipes({ API_URL, refreshTrigger }) {
 
     // Add this function
     async function deleteRecipe(recipeId) {
-        await fetch(`${API_URL}/recipe/${recipeId}`, {
+        await fetch(`${API_URL}/recipes/${recipeId}`, {
             method: 'DELETE',
         });
         // Refresh the list to show the recipe is gone

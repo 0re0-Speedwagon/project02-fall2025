@@ -9,7 +9,7 @@ export default function CreateRecipe({ API_URL }) {
     async function handleSubmit(e) {
         e.preventDefault();
 
-        const response = await fetch(`${API_URL}/recipe`, {
+        const response = await fetch(`${API_URL}/recipes`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ title, ingredients, steps, cookTime }),
@@ -19,7 +19,7 @@ export default function CreateRecipe({ API_URL }) {
             setTitle('');
             setIngredients('');
             setSteps('');
-            setCookTime('');
+            setCookTime(0);
         }
     }
 

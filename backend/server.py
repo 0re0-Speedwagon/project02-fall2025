@@ -78,6 +78,9 @@ class RecipeBase(BaseModel):
     title: str
     description: Optional[str] = None
     completed: bool = False
+    ingredients: Optional[str] = None
+    steps: Optional[str] = None
+    cookTime: Optional[int] = None
 
 
 class RecipeCreate(RecipeBase):
