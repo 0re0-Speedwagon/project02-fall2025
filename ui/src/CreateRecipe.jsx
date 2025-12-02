@@ -50,7 +50,7 @@ export default function CreateRecipe({ API_URL }) {
                 value={cookTime}
                 onChange={(e) => setCookTime(e.target.value)}
             />
-            <button type="submit">Create Recipe</button>
+            <button type="submit">Create New Recipe</button>
         </form>
     );
 }

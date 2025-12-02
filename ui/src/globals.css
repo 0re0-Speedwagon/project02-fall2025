@@ -1,28 +1,8 @@
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f0f0f0;
-}
-
-header {
-    background-color: rgb(50, 80, 170);
-    color: black;
-    padding: 10px;
-    text-align: center;
-}
-
-main {
-    max-width: 600px;
+.recipes-container {
     margin: 30px auto;
     padding: 20px;
-}
-
-.todos-container {
+    border: dashed 3px rgb(255, 255, 255);
     max-width: 600px;
-    margin: 30px auto;
-    padding: 20px;
-    border: dashed 3px rgb(50, 80, 170);
 }
 
 ul {
@@ -51,7 +31,6 @@ span {
 }
 
 .form-container {
-    max-width: 600px;
     margin: 30px auto;
     padding: 20px;
     background-color: #fff;
@@ -59,6 +38,7 @@ span {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    max-width: 600px;
 }
 
 .form-container input {
@@ -80,7 +60,7 @@ span {
 }
 
 .form-container button:hover {
-    background-color: rgb(78, 122, 255);
+    background-color: rgb(201, 0, 0);
 }
 
 button {

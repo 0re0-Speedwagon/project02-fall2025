@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { EditOutlined, DeleteOutlined } from '@ant-design/icons';
+import { Avatar, Card, Flex, Switch } from 'antd';
 
 export default function Recipes({ API_URL, refreshTrigger }) {
     const [recipeList, setRecipeList] = useState([]);
+
+    
 
     async function fetchRecipes() {
         const response = await fetch(`${API_URL}/recipes`);
@@ -22,39 +26,39 @@ export default function Recipes({ API_URL, refreshTrigger }) {
         fetchRecipes();
     }
 
+    const actions = [
+    <EditOutlined key="edit" />,
+    <DeleteOutlined key="delete" onClick={deleteRecipe}/>
+];
+
     return (
-        <div className="recipes-container">
-            <ul>
+         <Flex gap="middle" align="start" vertical>
+
+            <Card actions={actions} style={{ minWidth: 300 }} title="Recipe goes here">
+        <Card.Meta className="recipes-container">
                 {recipeList.map((recipe) => (
                     <li key={recipe.id}>
-                        <div>
-                            {recipe.completed ? (
-                                <span>Completed</span>
-                            ) : (
-                                <span>In Progress</span>
-                            )}{' '}
+                            <b>{'Recipe'}</b>
+                            <br />
                             {recipe.title}
                             <br />
-                            {'Ingredients'}
+                            <b>{'Ingredients'}</b>
                             <br />
                             {recipe.ingredients}
                             <br />
-                            {'Steps'}
+                            <b>{'Steps'}</b>
                             <br />
                             {recipe.steps}
                             <br />
-                            {'Total Cook Time'}
+                            <b>{'Total Cook Time'}</b>
                             <br />
                             {recipe.cookTime}
                             {' hours'}
-                        </div>
-                        {/* Add delete button */}
-                        <button onClick={() => deleteRecipe(recipe.id)}>
-                            Delete
-                        </button>
                     </li>
                 ))}
-            </ul>
-        </div>
+        </Card.Meta>
+      </Card>
+            
+         </Flex>  
     );
 }
