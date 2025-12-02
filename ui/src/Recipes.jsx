@@ -32,7 +32,7 @@ export default function Recipes({ API_URL, refreshTrigger }) {
 ];
 
     return (
-         <Flex gap="middle" align="start" vertical>
+         <Flex gap="middle" align="center" vertical>
 
             <Card actions={actions} style={{ minWidth: 300 }} title="Recipe goes here">
         <Card.Meta className="recipes-container">

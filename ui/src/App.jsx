@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import './globals.css';
 import Recipes from './Recipes';
+import Ingredients from './Ingredients';
+import CreateIngredient from './CreateIngredient';
 import CreateRecipe from './CreateRecipe';
 import { Flex, Layout } from 'antd';
 const { Header, Footer, Sider, Content } = Layout;
@@ -57,6 +59,10 @@ export default function App() {
         // Add this function
         setRefreshTrigger((prev) => prev + 1);
     }
+
+    function refreshIngredients(){
+        setRefreshTrigger((prev) => prev + 1);
+    }
     return (
         <Flex gap="middle" wrap>
             <Layout style={layoutStyle}>
@@ -64,6 +70,13 @@ export default function App() {
       <Layout>
         <Sider width="30%" style={siderStyle}>
           <u>Ingredient Inventory</u>
+          <CreateIngredient
+          API_URL={API_URL}
+                    onIngredientCreated={refreshIngredients}
+                />{' '}
+                {/* Add prop */}
+            <Ingredients API_URL={API_URL} refreshTrigger={refreshTrigger} />{' '}
+                {/* Add prop */}
         </Sider>
         <Content style={contentStyle}>
             <CreateRecipe
