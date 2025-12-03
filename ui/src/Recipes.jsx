@@ -24,9 +24,16 @@ export default function Recipes({ API_URL, refreshTrigger }) {
         fetchRecipes();
     }
 
-    const actions = [
-  ,
-]; 
+    async function modifyRecipe(recipeId) {
+        await fetch(`${API_URL}/recipes/${recipeId}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cookTime: 99 }),
+        });
+        
+        // Refresh the list to show the recipe is gone
+        fetchRecipes();
+    }
 
     return (
             <div className="recipes-container">
@@ -34,8 +41,8 @@ export default function Recipes({ API_URL, refreshTrigger }) {
                             {recipeList.map((recipe) => (
                     <li key={recipe.id}>
                         <Card style={{ width: 400 }} 
-                        actions={[<EditOutlined key="edit" />,
-                                  <DeleteOutlined key="ellipsis" onClick={() => deleteRecipe(recipe.id)}/>]}
+                        actions={[<EditOutlined key="edit" onClick={() => modifyRecipe(recipe.id)}/>,
+                                  <DeleteOutlined key="delete" onClick={() => deleteRecipe(recipe.id)}/>]}
                                   title={recipe.title}>
                             <b>{'Ingredients'}</b>
                             <br />

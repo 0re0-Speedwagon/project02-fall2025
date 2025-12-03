@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Table } from 'antd';
+import { InputNumber, Table } from 'antd';
 
 export default function Ingredients({ API_URL, refreshTrigger }) {
     const [ingredientlist, setIngredientList] = useState([]);
@@ -21,14 +21,31 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
             method: 'DELETE',
         });
         // Refresh the list to show the recipe is gone
-        fetchRecipes();
+        fetchIngredients();
+    }
+
+    async function updateIngredient(ingredientId) {
+        await fetch(`${API_URL}/ingredients/${ingredientId}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount: "uamount" }),
+        });
+        // Refresh the list to show the recipe is gone
+        fetchIngredients();
     }
 
     const columns = [
   { title: 'Name', dataIndex: 'name', key: 'name' },
   { title: 'Amount', dataIndex: 'amount', key: 'amount' },
   {
-    title: 'Action',
+    title: 'Update amount',
+    dataIndex: '',
+    key: 'x',
+    render: () => <InputNumber key="uamount" defaultValue={0}/>,
+    onClick: {updateIngredient}
+  },
+  {
+    title: 'Delete',
     dataIndex: '',
     key: 'x',
     render: () => <a>Delete</a>,

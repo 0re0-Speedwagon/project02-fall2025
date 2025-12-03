@@ -72,7 +72,13 @@ export default function App() {
       <Layout>
         <Sider width="30%" style={siderStyle}>
           <b><u>Ingredient Inventory</u></b>
-          
+          <CreateIngredient
+            API_URL={API_URL}
+                    onIngredientCreated={refreshIngredients}
+                />{' '}
+                {/* Add prop */}
+            <Ingredients API_URL={API_URL} refreshTrigger={refreshTrigger} />{' '}
+                {/* Add prop */}
         </Sider>
         <Content style={contentStyle}>
             <u><b>List of Recipes</b></u>

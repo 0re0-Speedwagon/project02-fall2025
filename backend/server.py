@@ -28,7 +28,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.future import select
 from sqlalchemy.orm import sessionmaker
 
-from models import Base, Recipe
+from models import Base, Recipe, Ingredient
 
 # Step 2: Load environment variables from .env file
 # Looks for .env file in current directory and parent directories
@@ -82,7 +82,6 @@ class RecipeBase(BaseModel):
     steps: Optional[str] = None
     cookTime: Optional[int] = None
 
-
 class RecipeCreate(RecipeBase):
     """Schema for creating a new recipe"""
 
@@ -109,6 +108,24 @@ class RecipeResponse(RecipeBase):
     # (like our Recipe model) into this Pydantic model
     class Config:
         from_attributes = True
+
+class IngredientBase(BaseModel):
+    name: str
+    amount: int
+
+class IngredientCreate(IngredientBase):
+
+    pass
+
+class IngredientUpdate(BaseModel):
+    name: str
+    amount: int
+
+class IngredientResponse(IngredientBase):
+    id: int
+    created_at: datetime
+    updated_at: datetime
+
 
 
 # Step 6: Create the FastAPI app
@@ -289,6 +306,93 @@ if os.path.exists(static_dir):
         if os.path.exists(index_path):
             return FileResponse(index_path)
         raise HTTPException(status_code=404, detail="Frontend not found")
+
+# READ: Get all ingredients
+@app.get("/ingredients", response_model=List[IngredientBase])
+async def get_all_ingredients(db: AsyncSession = Depends(get_db)):
+    """
+    Get all ingredients from the database.
+    Returns: A list of all ingredients in the database
+    """
+    result = await db.execute(select(Ingredient))
+    ingredients = result.scalars().all()
+    return ingredients
+
+# CREATE: Create a new recipe
+@app.post("/ingredients", response_model=IngredientResponse, status_code=201)
+async def create_ingredient(ingredient: IngredientCreate, db: AsyncSession = Depends(get_db)):
+    """
+    Create a new ingredient item.
+
+    Returns: The created ingredient
+    """
+    # Create a new ingredient object from the request data
+    db_recipe = Ingredient(
+        name = ingredient.name,
+        amount = ingredient.amount
+    )
+
+    # Add it to the database session
+    db.add(db_recipe)
+    # Commit the transaction to save it
+    await db.commit()
+    # Refresh to get the updated data (like the generated ID)
+    await db.refresh(db_recipe)
+
+    return db_recipe
+
+# UPDATE: Update an existing ingredient (PATCH - partial update)
+@app.patch("/ingredients/{ingredient_id}", response_model=IngredientResponse)
+async def patch_ingredient(
+    ingredient_id: int, ingredient_update: IngredientUpdate, db: AsyncSession = Depends(get_db)
+):
+    """
+    Partially update an existing recipe item (PATCH).
+    Only the fields provided in the request will be updated.
+    Returns: The updated recipe, or a 404 error if not found
+    """
+    # Get the existing recipe
+    result = await db.execute(select(Ingredient).where(Ingredient.id == ingredient_id))
+    db_recipe = result.scalar_one_or_none()
+
+    if db_recipe is None:
+        raise HTTPException(status_code=404, detail=f"Recipe with ID {ingredient_id} not found")
+
+    # Update only the fields that were provided
+    update_data = ingredient_update.model_dump(exclude_unset=True)
+    for field, value in update_data.items():
+        setattr(db_recipe, field, value)
+
+    # Update the updated_at timestamp
+    db_recipe.updated_at = datetime.utcnow()
+
+    # Commit the changes
+    await db.commit()
+    await db.refresh(db_recipe)
+
+    return db_recipe
+
+
+# DELETE: Delete a ingredient
+@app.delete("/ingredients/{ingredient_id}", status_code=204)
+async def delete_ingredient(ingredient_id: int, db: AsyncSession = Depends(get_db)):
+    """
+    Delete a ingredient item.
+
+    Returns: 204 No Content if successful, or a 404 error if not found
+    """
+    # Get the existing ingredient
+    result = await db.execute(select(Ingredient).where(Ingredient.id == ingredient_id))
+    db_recipe = result.scalar_one_or_none()
+
+    if db_recipe is None:
+        raise HTTPException(status_code=404, detail=f"Recipe with ID {ingredient_id} not found")
+
+    # Delete it from the database
+    await db.delete(db_recipe)
+    await db.commit()
+
+    return None
 
 
 # Step 9: Run the server

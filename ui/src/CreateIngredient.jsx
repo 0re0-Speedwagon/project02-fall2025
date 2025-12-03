@@ -20,7 +20,9 @@ export default function CreateRecipe({ API_URL }) {
     }
 
     return (
-        <form className="form-container" onSubmit={handleSubmit}>
+        <form className="form-container"
+              onSubmit={handleSubmit}
+              style={{ maxwidth: 600 }}>
             <input
                 type="text"
                 placeholder="Ingredient"

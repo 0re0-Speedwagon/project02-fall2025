@@ -34,7 +34,7 @@ export default function CreateRecipe({ API_URL }) {
     autoComplete="off"
     >
         <Form.Item
-          label="Title"
+          label="Recipe Name"
           name="title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
