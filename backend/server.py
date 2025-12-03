@@ -118,13 +118,16 @@ class IngredientCreate(IngredientBase):
     pass
 
 class IngredientUpdate(BaseModel):
-    name: str
-    amount: int
+    name: Optional[str] = None
+    amount: Optional[int] = None
 
 class IngredientResponse(IngredientBase):
     id: int
     created_at: datetime
     updated_at: datetime
+
+    class Config:
+        from_attributes = True
 
 
 
@@ -308,7 +311,7 @@ if os.path.exists(static_dir):
         raise HTTPException(status_code=404, detail="Frontend not found")
 
 # READ: Get all ingredients
-@app.get("/ingredients", response_model=List[IngredientBase])
+@app.get("/ingredients", response_model=List[IngredientResponse])
 async def get_all_ingredients(db: AsyncSession = Depends(get_db)):
     """
     Get all ingredients from the database.
@@ -318,7 +321,23 @@ async def get_all_ingredients(db: AsyncSession = Depends(get_db)):
     ingredients = result.scalars().all()
     return ingredients
 
-# CREATE: Create a new recipe
+# READ: Get a single ingredient by ID
+@app.get("/ingredients/{ingredient_id}", response_model=IngredientResponse)
+async def get_ingredient(ingredient_id: int, db: AsyncSession = Depends(get_db)):
+    """
+    Get a single ingredient by its ID.
+
+    Returns: The ingredient if found, or a 404 error if not
+    """
+    result = await db.execute(select(Ingredient).where(Ingredient.id == ingredient_id))
+    ingredient = result.scalar_one_or_none()
+
+    if ingredient is None:
+        raise HTTPException(status_code=404, detail=f"Ingredient with ID {ingredient_id} not found")
+
+    return ingredient
+
+# CREATE: Create a new ingredient
 @app.post("/ingredients", response_model=IngredientResponse, status_code=201)
 async def create_ingredient(ingredient: IngredientCreate, db: AsyncSession = Depends(get_db)):
     """
@@ -351,7 +370,7 @@ async def patch_ingredient(
     Only the fields provided in the request will be updated.
     Returns: The updated recipe, or a 404 error if not found
     """
-    # Get the existing recipe
+    # Get the existing ingredient
     result = await db.execute(select(Ingredient).where(Ingredient.id == ingredient_id))
     db_recipe = result.scalar_one_or_none()
 

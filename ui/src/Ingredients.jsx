@@ -35,6 +35,7 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
     }
 
     const columns = [
+  { title: 'Id', dataIndex: 'id', key: 'id' },
   { title: 'Name', dataIndex: 'name', key: 'name' },
   { title: 'Amount', dataIndex: 'amount', key: 'amount' },
   {
