@@ -4,8 +4,9 @@ import Recipes from './Recipes';
 import Ingredients from './Ingredients';
 import CreateIngredient from './CreateIngredient';
 import CreateRecipe from './CreateRecipe';
-import { Flex, Layout } from 'antd';
+import { Flex, Layout, } from 'antd';
 const { Header, Footer, Sider, Content } = Layout;
+
 
 //Header
 const headerStyle = {
@@ -21,17 +22,18 @@ const headerStyle = {
 //Content
 const contentStyle = {
   textAlign: 'center',
+  fontSize: 24,
   minHeight: 120,
-  lineHeight: '120px',
-  color: '#000000ff',
+  lineHeight: '60px',
+  color: '#ffffffff',
   backgroundColor: '#7b0e0eff',
 };
 
 //Sider
 const siderStyle = {
   textAlign: 'center',
-  fontSize: 18,
-  lineHeight: '120px',
+  fontSize: 24,
+  lineHeight: '60px',
   color: '#fff',
   backgroundColor: '#a58700ff',
 };
@@ -66,19 +68,14 @@ export default function App() {
     return (
         <Flex gap="middle" wrap>
             <Layout style={layoutStyle}>
-      <Header style={headerStyle}><b>List of Recipes</b></Header>
+      <Header style={headerStyle}><b>Recipe Holder</b></Header>
       <Layout>
         <Sider width="30%" style={siderStyle}>
-          <u>Ingredient Inventory</u>
-          <CreateIngredient
-          API_URL={API_URL}
-                    onIngredientCreated={refreshIngredients}
-                />{' '}
-                {/* Add prop */}
-            <Ingredients API_URL={API_URL} refreshTrigger={refreshTrigger} />{' '}
-                {/* Add prop */}
+          <b><u>Ingredient Inventory</u></b>
+          
         </Sider>
         <Content style={contentStyle}>
+            <u><b>List of Recipes</b></u>
             <CreateRecipe
                     API_URL={API_URL}
                     onRecipeCreated={refreshRecipes}

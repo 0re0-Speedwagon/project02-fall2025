@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { EditOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Avatar, Card, Flex, Switch } from 'antd';
+import { Card } from 'antd';
 
 export default function Recipes({ API_URL, refreshTrigger }) {
     const [recipeList, setRecipeList] = useState([]);
-
-    
 
     async function fetchRecipes() {
         const response = await fetch(`${API_URL}/recipes`);
@@ -27,21 +25,18 @@ export default function Recipes({ API_URL, refreshTrigger }) {
     }
 
     const actions = [
-    <EditOutlined key="edit" />,
-    <DeleteOutlined key="delete" onClick={deleteRecipe}/>
-];
+  ,
+]; 
 
     return (
-         <Flex gap="middle" align="center" vertical>
-
-            <Card actions={actions} style={{ minWidth: 300 }} title="Recipe goes here">
-        <Card.Meta className="recipes-container">
-                {recipeList.map((recipe) => (
+            <div className="recipes-container">
+                    <ul>
+                            {recipeList.map((recipe) => (
                     <li key={recipe.id}>
-                            <b>{'Recipe'}</b>
-                            <br />
-                            {recipe.title}
-                            <br />
+                        <Card style={{ width: 400 }} 
+                        actions={[<EditOutlined key="edit" />,
+                                  <DeleteOutlined key="ellipsis" onClick={() => deleteRecipe(recipe.id)}/>]}
+                                  title={recipe.title}>
                             <b>{'Ingredients'}</b>
                             <br />
                             {recipe.ingredients}
@@ -54,11 +49,11 @@ export default function Recipes({ API_URL, refreshTrigger }) {
                             <br />
                             {recipe.cookTime}
                             {' hours'}
+                        </Card>
                     </li>
                 ))}
-        </Card.Meta>
-      </Card>
-            
-         </Flex>  
+            </ul>
+        </div>
+        
     );
 }

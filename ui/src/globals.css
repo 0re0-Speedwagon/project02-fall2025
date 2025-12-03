@@ -12,12 +12,11 @@ ul {
 }
 
 li {
-    display: flex;
+    display: center;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
     padding: 10px;
-    background-color: #fff;
     border-radius: 5px;
     line-height: 1.4rem;
 }
@@ -33,7 +32,7 @@ span {
 .form-container {
     margin: 30px auto;
     padding: 20px;
-    background-color: #fff;
+    background-color: #ff6e6e;
     border-radius: 5px;
     display: flex;
     flex-direction: column;
@@ -55,6 +54,7 @@ span {
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    width: 32;
     font-size: 16px;
     font-weight: bold;
 }

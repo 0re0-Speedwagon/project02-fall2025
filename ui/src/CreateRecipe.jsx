@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Button, Form, Input, InputNumber } from 'antd';
 
 export default function CreateRecipe({ API_URL }) {
     const [title, setTitle] = useState('');
@@ -24,33 +25,54 @@ export default function CreateRecipe({ API_URL }) {
     }
 
     return (
-        <form className="form-container" onSubmit={handleSubmit}>
-            <input
-                type="text"
-                placeholder="Title"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                required
-            />
-            <input
-                type="text"
-                placeholder="Ingredients"
-                value={ingredients}
-                onChange={(e) => setIngredients(e.target.value)}
-            />
-            <input
-                type="text"
-                placeholder="Steps"
-                value={steps}
-                onChange={(e) => setSteps(e.target.value)}
-            />
-            <input
-                type="number"
-                placeholder="Cook Time (hours)"
-                value={cookTime}
+        <Form
+    className="form-container"
+    labelCol={{ span: 8 }}
+    wrapperCol={{ span: 16 }}
+    style={{ maxwidth: 600 }}
+    initialValues={{ remember: true }}
+    autoComplete="off"
+    >
+        <Form.Item
+          label="Title"
+          name="title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          rules={[{ required: true, message: 'Please input recipe title!' }]}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          label="Ingredients"
+          name="ingredients"
+          value={ingredients}
+          onChange={(e) => setIngredients(e.target.value)}
+          rules={[{ required: true, message: 'Please input recipe ingredients!' }]}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          label="Steps"
+          name="steps"
+          value={steps}
+          onChange={(e) => setSteps(e.target.value)}
+          rules={[{ required: true, message: 'Please input recipe steps!' }]}
+        >
+          <Input />
+        </Form.Item>
+        <Form.Item
+          label="Cook Time (hours)"
+          name="cooktime"
+          value={cookTime}
                 onChange={(e) => setCookTime(e.target.value)}
-            />
-            <button type="submit">Create New Recipe</button>
-        </form>
+          rules={[{ required: true, message: 'Please input recipe cook time!' }]}
+        >
+          <InputNumber initialvalues={0}/>
+        </Form.Item>
+
+        <Button type="primary" htmlType="submit" onClick={handleSubmit} maxwidth= "32px">
+            Create New Recipe
+          </Button>
+    </Form>
     );
 }
