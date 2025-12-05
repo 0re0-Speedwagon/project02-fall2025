@@ -6,9 +6,13 @@ export default function Recipes({ API_URL, refreshTrigger }) {
     const [recipeList, setRecipeList] = useState([]);
 
     async function fetchRecipes() {
-        const response = await fetch(`${API_URL}/recipes`);
-        const data = await response.json();
-        setRecipeList(data);
+        try {
+            const response = await fetch(`${API_URL}/recipes`);
+            const data = await response.json();
+            setRecipeList(data);
+        } catch (err) {
+            console.error(err);
+        }
     }
 
     useEffect(() => {
