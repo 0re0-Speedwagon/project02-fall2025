@@ -41,8 +41,6 @@ from models import (
     Recipe,
 )
 
-
-
 # Step 2: Load environment variables from .env file
 # Looks for .env file in current directory and parent directories
 load_dotenv()
