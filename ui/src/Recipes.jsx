@@ -30,20 +30,30 @@ export default function Recipes({ API_URL, refreshTrigger }) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ cookTime: 99 }),
         });
-        
+
         // Refresh the list to show the recipe is gone
         fetchRecipes();
     }
 
     return (
-            <div className="recipes-container">
-                    <ul>
-                            {recipeList.map((recipe) => (
+        <div className="recipes-container">
+            <ul>
+                {recipeList.map((recipe) => (
                     <li key={recipe.id}>
-                        <Card style={{ width: 400 }} 
-                        actions={[<EditOutlined key="edit" onClick={() => modifyRecipe(recipe.id)}/>,
-                                  <DeleteOutlined key="delete" onClick={() => deleteRecipe(recipe.id)}/>]}
-                                  title={recipe.title}>
+                        <Card
+                            style={{ width: 400 }}
+                            actions={[
+                                <EditOutlined
+                                    key="edit"
+                                    onClick={() => modifyRecipe(recipe.id)}
+                                />,
+                                <DeleteOutlined
+                                    key="delete"
+                                    onClick={() => deleteRecipe(recipe.id)}
+                                />,
+                            ]}
+                            title={recipe.title}
+                        >
                             <b>{'Ingredients'}</b>
                             <br />
                             {recipe.ingredients}
@@ -61,6 +71,5 @@ export default function Recipes({ API_URL, refreshTrigger }) {
                 ))}
             </ul>
         </div>
-        
     );
 }
