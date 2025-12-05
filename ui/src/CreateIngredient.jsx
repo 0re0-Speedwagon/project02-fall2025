@@ -22,24 +22,24 @@ export default function CreateIngredient({ API_URL, onIngredientCreated }) {
     }
 
     return (
-        <Form className="form-container" 
-              style={{ maxWidth: 600 }}>
+        <Form className="form-container" style={{ maxWidth: 600 }}>
             <Form.Item>
-                <Input 
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Ingredient"
-                style={{ width: 300 }}/>
+                <Input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Ingredient"
+                    style={{ width: 300 }}
+                />
             </Form.Item>
             <Form.Item>
-                <Input 
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                placeholder="Amount"
-                style={{ width: 300 }}/>
+                <Input
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    placeholder="Amount"
+                    style={{ width: 300 }}
+                />
             </Form.Item>
-            <Button type="submit"
-                onClick={handleSubmit}>
+            <Button type="submit" onClick={handleSubmit}>
                 Add Ingredient
             </Button>
         </Form>
