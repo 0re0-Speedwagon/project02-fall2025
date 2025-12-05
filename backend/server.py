@@ -307,6 +307,7 @@ async def delete_recipe(recipe_id: int, db: AsyncSession = Depends(get_db)):
 
     return None
 
+
 # READ: Get all ingredients
 @app.get("/ingredients", response_model=List[IngredientResponse])
 async def get_all_ingredients(db: AsyncSession = Depends(get_db)):
