@@ -23,12 +23,11 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from models import Base, Ingredient, Recipe
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.future import select
 from sqlalchemy.orm import sessionmaker
-
-from models import Base, Recipe, Ingredient
 
 # Step 2: Load environment variables from .env file
 # Looks for .env file in current directory and parent directories
@@ -82,6 +81,7 @@ class RecipeBase(BaseModel):
     steps: Optional[str] = None
     cookTime: Optional[int] = None
 
+
 class RecipeCreate(RecipeBase):
     """Schema for creating a new recipe"""
 
@@ -109,17 +109,21 @@ class RecipeResponse(RecipeBase):
     class Config:
         from_attributes = True
 
+
 class IngredientBase(BaseModel):
     name: str
     amount: int
+
 
 class IngredientCreate(IngredientBase):
 
     pass
 
+
 class IngredientUpdate(BaseModel):
     name: Optional[str] = None
     amount: Optional[int] = None
+
 
 class IngredientResponse(IngredientBase):
     id: int
@@ -130,10 +134,11 @@ class IngredientResponse(IngredientBase):
         from_attributes = True
 
 
-
 # Step 6: Create the FastAPI app
 # This is the main application object - it handles all incoming requests
-app = FastAPI(title="Recipe API", description="A simple CRUD API for managing Recipe items")
+app = FastAPI(
+    title="Recipe API", description="A simple CRUD API for managing Recipe items"
+)
 
 
 # Step 7: Create database tables on startup
@@ -198,7 +203,9 @@ async def get_recipe(recipe_id: int, db: AsyncSession = Depends(get_db)):
     recipe = result.scalar_one_or_none()
 
     if recipe is None:
-        raise HTTPException(status_code=404, detail=f"Recipe with ID {recipe_id} not found")
+        raise HTTPException(
+            status_code=404, detail=f"Recipe with ID {recipe_id} not found"
+        )
 
     return recipe
 
@@ -216,8 +223,8 @@ async def create_recipe(recipe: RecipeCreate, db: AsyncSession = Depends(get_db)
     db_recipe = Recipe(
         title=recipe.title,
         ingredients=recipe.ingredients,
-        steps = recipe.steps,
-        cookTime = recipe.cookTime,
+        steps=recipe.steps,
+        cookTime=recipe.cookTime,
     )
 
     # Add it to the database session
@@ -246,7 +253,9 @@ async def patch_recipe(
     db_recipe = result.scalar_one_or_none()
 
     if db_recipe is None:
-        raise HTTPException(status_code=404, detail=f"Recipe with ID {recipe_id} not found")
+        raise HTTPException(
+            status_code=404, detail=f"Recipe with ID {recipe_id} not found"
+        )
 
     # Update only the fields that were provided
     update_data = recipe_update.model_dump(exclude_unset=True)
@@ -276,7 +285,9 @@ async def delete_recipe(recipe_id: int, db: AsyncSession = Depends(get_db)):
     db_recipe = result.scalar_one_or_none()
 
     if db_recipe is None:
-        raise HTTPException(status_code=404, detail=f"Recipe with ID {recipe_id} not found")
+        raise HTTPException(
+            status_code=404, detail=f"Recipe with ID {recipe_id} not found"
+        )
 
     # Delete it from the database
     await db.delete(db_recipe)
@@ -310,6 +321,7 @@ if os.path.exists(static_dir):
             return FileResponse(index_path)
         raise HTTPException(status_code=404, detail="Frontend not found")
 
+
 # READ: Get all ingredients
 @app.get("/ingredients", response_model=List[IngredientResponse])
 async def get_all_ingredients(db: AsyncSession = Depends(get_db)):
@@ -320,6 +332,7 @@ async def get_all_ingredients(db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Ingredient))
     ingredients = result.scalars().all()
     return ingredients
+
 
 # READ: Get a single ingredient by ID
 @app.get("/ingredients/{ingredient_id}", response_model=IngredientResponse)
@@ -333,23 +346,25 @@ async def get_ingredient(ingredient_id: int, db: AsyncSession = Depends(get_db))
     ingredient = result.scalar_one_or_none()
 
     if ingredient is None:
-        raise HTTPException(status_code=404, detail=f"Ingredient with ID {ingredient_id} not found")
+        raise HTTPException(
+            status_code=404, detail=f"Ingredient with ID {ingredient_id} not found"
+        )
 
     return ingredient
 
+
 # CREATE: Create a new ingredient
 @app.post("/ingredients", response_model=IngredientResponse, status_code=201)
-async def create_ingredient(ingredient: IngredientCreate, db: AsyncSession = Depends(get_db)):
+async def create_ingredient(
+    ingredient: IngredientCreate, db: AsyncSession = Depends(get_db)
+):
     """
     Create a new ingredient item.
 
     Returns: The created ingredient
     """
     # Create a new ingredient object from the request data
-    db_recipe = Ingredient(
-        name = ingredient.name,
-        amount = ingredient.amount
-    )
+    db_recipe = Ingredient(name=ingredient.name, amount=ingredient.amount)
 
     # Add it to the database session
     db.add(db_recipe)
@@ -360,10 +375,13 @@ async def create_ingredient(ingredient: IngredientCreate, db: AsyncSession = Dep
 
     return db_recipe
 
+
 # UPDATE: Update an existing ingredient (PATCH - partial update)
 @app.patch("/ingredients/{ingredient_id}", response_model=IngredientResponse)
 async def patch_ingredient(
-    ingredient_id: int, ingredient_update: IngredientUpdate, db: AsyncSession = Depends(get_db)
+    ingredient_id: int,
+    ingredient_update: IngredientUpdate,
+    db: AsyncSession = Depends(get_db),
 ):
     """
     Partially update an existing recipe item (PATCH).
@@ -375,7 +393,9 @@ async def patch_ingredient(
     db_recipe = result.scalar_one_or_none()
 
     if db_recipe is None:
-        raise HTTPException(status_code=404, detail=f"Recipe with ID {ingredient_id} not found")
+        raise HTTPException(
+            status_code=404, detail=f"Recipe with ID {ingredient_id} not found"
+        )
 
     # Update only the fields that were provided
     update_data = ingredient_update.model_dump(exclude_unset=True)
@@ -405,7 +425,9 @@ async def delete_ingredient(ingredient_id: int, db: AsyncSession = Depends(get_d
     db_recipe = result.scalar_one_or_none()
 
     if db_recipe is None:
-        raise HTTPException(status_code=404, detail=f"Recipe with ID {ingredient_id} not found")
+        raise HTTPException(
+            status_code=404, detail=f"Recipe with ID {ingredient_id} not found"
+        )
 
     # Delete it from the database
     await db.delete(db_recipe)
