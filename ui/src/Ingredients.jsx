@@ -6,7 +6,7 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
 
     // The Ingredient to poison Kuzko
     async function fetchIngredients() {
-        const response = await fetch(`${API_URL}/ingredients`);
+        const response = await fetch('${API_URL}/ingredients');
         const data = await response.json();
         setIngredientList(data);
     }
@@ -17,7 +17,7 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
 
     // Delete Ingredient
     async function deleteIngredient(ingredientId) {
-        await fetch(`${API_URL}/ingredients/${ingredientId}`, {
+        await fetch('${API_URL}/ingredients/${ingredientId}', {
             method: 'DELETE',
         });
         // Refresh the list to show the recipe is gone
@@ -26,7 +26,7 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
 
     // Change Ingredient
     async function updateIngredient(ingredientId) {
-        await fetch(`${API_URL}/ingredients/${ingredientId}`, {
+        await fetch('${API_URL}/ingredients/${ingredientId}', {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ amount: 'uamount' }),
