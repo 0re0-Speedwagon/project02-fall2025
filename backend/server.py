@@ -14,9 +14,9 @@ HOW IT WORKS:
 """
 
 # Step 1: Import what we need
-import os
 from datetime import datetime
 from typing import List, Optional
+import os
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException
