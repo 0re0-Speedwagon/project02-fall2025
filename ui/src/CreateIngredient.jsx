@@ -20,10 +20,7 @@ export default function CreateIngredient({ API_URL }) {
     }
 
     return (
-        <form
-            className="form-container"
-            style={{ maxwidth: 600 }}
-        >
+        <form className="form-container" style={{ maxWidth: 600 }}>
             <input
                 type="text"
                 placeholder="Ingredient"
@@ -37,7 +34,9 @@ export default function CreateIngredient({ API_URL }) {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
             />
-            <button type="submit" onClick={handleSubmit}>Add Ingredient</button>
+            <button type="submit" onClick={handleSubmit}>
+                Add Ingredient
+            </button>
         </form>
     );
 }
