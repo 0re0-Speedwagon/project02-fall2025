@@ -2,18 +2,20 @@
 Simple FastAPI Starter - Recipe API
 ==================================
 
-This is a minimal FastAPI example, designed for beginners.
-It shows the basic structure of a REST API with database access.
+A minimal FastAPI example for beginners.
+Demonstrates the basic structure of a REST API with database access.
 
 HOW IT WORKS:
-1. Client (your React app) makes a request to a URL (e.g., /recipes)
-2. FastAPI finds the function decorated with @app.get("/recipes")
-3. That function uses the database connection to query data
-4. The function returns data, which FastAPI converts to JSON
-5. The JSON is sent back to the client
+1. Client (e.g., React app) requests a URL (e.g., /recipes)
+2. FastAPI routes the request to the decorated function
+3. The function queries the database
+4. FastAPI converts the result to JSON
+5. JSON is returned to the client
 """
 
-# Step 1: Import what we need
+# ==============================
+# Imports
+# ==============================
 import os
 from datetime import datetime
 from typing import List, Optional
@@ -30,10 +32,11 @@ from sqlalchemy.orm import sessionmaker
 
 from models import Base, Ingredient, Recipe
 
-# Step 2: Load environment variables
+# ==============================
+# Environment & Database
+# ==============================
 load_dotenv()
 
-# Step 3: Database connection
 DATABASE_URL = os.getenv("DATABASE_URL")
 engine = create_async_engine(DATABASE_URL, echo=False)
 AsyncSessionLocal = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
@@ -45,7 +48,9 @@ async def get_db() -> AsyncSession:
         yield session
 
 
-# Step 4: Pydantic schemas
+# ==============================
+# Schemas
+# ==============================
 class RecipeBase(BaseModel):
     title: str
     description: Optional[str] = None
@@ -98,8 +103,13 @@ class IngredientResponse(IngredientBase):
         from_attributes = True
 
 
-# Step 5: FastAPI app
-app = FastAPI(title="Recipe API", description="A simple CRUD API for managing recipes")
+# ==============================
+# FastAPI App
+# ==============================
+app = FastAPI(
+    title="Recipe API",
+    description="A simple CRUD API for managing recipes",
+)
 
 
 @app.on_event("startup")
@@ -107,13 +117,15 @@ async def create_tables():
     """Create database tables on startup."""
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-    print("Database tables created successfully")
+    print("✅ Database tables created successfully")
 
 
-# Step 6: CORS (needed in dev, harmless in prod)
+# ==============================
+# Middleware
+# ==============================
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["*"],  # Dev-friendly, harmless in prod
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -121,9 +133,8 @@ app.add_middleware(
 
 
 # ==============================
-# RECIPE ENDPOINTS
+# Recipe Endpoints
 # ==============================
-
 @app.get("/recipes", response_model=List[RecipeResponse])
 async def get_all_recipes(db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Recipe))
@@ -135,7 +146,7 @@ async def get_recipe(recipe_id: int, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Recipe).where(Recipe.id == recipe_id))
     recipe = result.scalar_one_or_none()
     if not recipe:
-        raise HTTPException(status_code=404, detail=f"Recipe with ID {recipe_id} not found")
+        raise HTTPException(status_code=404, detail=f"Recipe {recipe_id} not found")
     return recipe
 
 
@@ -149,13 +160,11 @@ async def create_recipe(recipe: RecipeCreate, db: AsyncSession = Depends(get_db)
 
 
 @app.patch("/recipes/{recipe_id}", response_model=RecipeResponse)
-async def patch_recipe(
-    recipe_id: int, recipe_update: RecipeUpdate, db: AsyncSession = Depends(get_db)
-):
+async def patch_recipe(recipe_id: int, recipe_update: RecipeUpdate, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Recipe).where(Recipe.id == recipe_id))
     db_recipe = result.scalar_one_or_none()
     if not db_recipe:
-        raise HTTPException(status_code=404, detail=f"Recipe with ID {recipe_id} not found")
+        raise HTTPException(status_code=404, detail=f"Recipe {recipe_id} not found")
 
     update_data = recipe_update.model_dump(exclude_unset=True)
     for key, value in update_data.items():
@@ -172,16 +181,15 @@ async def delete_recipe(recipe_id: int, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Recipe).where(Recipe.id == recipe_id))
     db_recipe = result.scalar_one_or_none()
     if not db_recipe:
-        raise HTTPException(status_code=404, detail=f"Recipe with ID {recipe_id} not found")
+        raise HTTPException(status_code=404, detail=f"Recipe {recipe_id} not found")
     await db.delete(db_recipe)
     await db.commit()
     return None
 
 
 # ==============================
-# INGREDIENT ENDPOINTS
+# Ingredient Endpoints
 # ==============================
-
 @app.get("/ingredients", response_model=List[IngredientResponse])
 async def get_all_ingredients(db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Ingredient))
@@ -193,7 +201,7 @@ async def get_ingredient(ingredient_id: int, db: AsyncSession = Depends(get_db))
     result = await db.execute(select(Ingredient).where(Ingredient.id == ingredient_id))
     ingredient = result.scalar_one_or_none()
     if not ingredient:
-        raise HTTPException(status_code=404, detail=f"Ingredient with ID {ingredient_id} not found")
+        raise HTTPException(status_code=404, detail=f"Ingredient {ingredient_id} not found")
     return ingredient
 
 
@@ -207,13 +215,11 @@ async def create_ingredient(ingredient: IngredientCreate, db: AsyncSession = Dep
 
 
 @app.patch("/ingredients/{ingredient_id}", response_model=IngredientResponse)
-async def patch_ingredient(
-    ingredient_id: int, ingredient_update: IngredientUpdate, db: AsyncSession = Depends(get_db)
-):
+async def patch_ingredient(ingredient_id: int, ingredient_update: IngredientUpdate, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Ingredient).where(Ingredient.id == ingredient_id))
     db_ingredient = result.scalar_one_or_none()
     if not db_ingredient:
-        raise HTTPException(status_code=404, detail=f"Ingredient with ID {ingredient_id} not found")
+        raise HTTPException(status_code=404, detail=f"Ingredient {ingredient_id} not found")
 
     update_data = ingredient_update.model_dump(exclude_unset=True)
     for key, value in update_data.items():
@@ -230,18 +236,17 @@ async def delete_ingredient(ingredient_id: int, db: AsyncSession = Depends(get_d
     result = await db.execute(select(Ingredient).where(Ingredient.id == ingredient_id))
     db_ingredient = result.scalar_one_or_none()
     if not db_ingredient:
-        raise HTTPException(status_code=404, detail=f"Ingredient with ID {ingredient_id} not found")
+        raise HTTPException(status_code=404, detail=f"Ingredient {ingredient_id} not found")
     await db.delete(db_ingredient)
     await db.commit()
     return None
 
 
 # ==============================
-# SERVE REACT FRONTEND (PRODUCTION)
-# MUST BE AFTER ALL API ROUTES!
+# Serve React Frontend (Production)
 # ==============================
-
 static_dir = os.path.join(os.path.dirname(__file__), "..", "static")
+
 if os.path.exists(static_dir):
     # Serve CSS/JS/assets
     app.mount("/assets", StaticFiles(directory=os.path.join(static_dir, "assets")), name="assets")
@@ -256,9 +261,8 @@ if os.path.exists(static_dir):
 
 
 # ==============================
-# RUN SERVER (local development only)
+# Run Server (Local Dev Only)
 # ==============================
-
 if __name__ == "__main__":
     import uvicorn
 
