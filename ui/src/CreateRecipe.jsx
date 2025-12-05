@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Button, Form, Input, InputNumber } from 'antd';
 
-export default function CreateRecipe({ API_URL }) {
+export default function CreateRecipe({ API_URL, onRecipeCreated }) {
     const [title, setTitle] = useState('');
     const [ingredients, setIngredients] = useState('');
     const [steps, setSteps] = useState('');
@@ -21,6 +21,7 @@ export default function CreateRecipe({ API_URL }) {
             setIngredients('');
             setSteps('');
             setCookTime(0);
+            onRecipeCreated();
         }
     }
 
@@ -30,7 +31,6 @@ export default function CreateRecipe({ API_URL }) {
             labelCol={{ span: 8 }}
             wrapperCol={{ span: 16 }}
             style={{ maxwidth: 600 }}
-            initialValues={{ remember: true }}
             autoComplete="off"
         >
             <Form.Item
