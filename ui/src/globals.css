@@ -37,7 +37,7 @@ span {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    max-width: 600px;
+    max-width: 90%;
 }
 
 .form-container input {

@@ -4,7 +4,7 @@ import { InputNumber, Table } from 'antd';
 export default function Ingredients({ API_URL, refreshTrigger }) {
     const [ingredientlist, setIngredientList] = useState([]);
     
-
+    //The Ingredient to poison Kuzko
     async function fetchIngredients() {
         const response = await fetch(`${API_URL}/ingredients`);
         const data = await response.json();
@@ -15,7 +15,7 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
         fetchIngredients();
     }, [refreshTrigger]);
 
-    // Add this function
+    // Delete Ingredient
     async function deleteIngredient(ingredientId) {
         await fetch(`${API_URL}/ingredients/${ingredientId}`, {
             method: 'DELETE',
@@ -24,6 +24,7 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
         fetchIngredients();
     }
 
+    //Change Ingredient
     async function updateIngredient(ingredientId) {
         await fetch(`${API_URL}/ingredients/${ingredientId}`, {
             method: 'PATCH',
@@ -34,30 +35,25 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
         fetchIngredients();
     }
 
-    const columns = [
-  { title: 'Id', dataIndex: 'id', key: 'id' },
-  { title: 'Name', dataIndex: 'name', key: 'name' },
-  { title: 'Amount', dataIndex: 'amount', key: 'amount' },
-  {
-    title: 'Update amount',
-    dataIndex: '',
-    key: 'x',
-    render: () => <InputNumber key="uamount" defaultValue={0}/>,
-    onClick: {updateIngredient}
-  },
-  {
-    title: 'Delete',
-    dataIndex: '',
-    key: 'x',
-    render: () => <a>Delete</a>,
-    onClick: {deleteIngredient}
-  },
-];
 
     return (
-            <Table
-                columns={columns}
-                dataSource={ingredientlist}
-            />
+        <div className="recipes-container">
+            <ul>
+                    <Table
+                        columns={[
+                            { title: 'Name', dataIndex: 'name', key: 'name' },
+                            { title: 'Amount', dataIndex: 'amount', key: 'amount' },
+                            {
+                              title: 'Delete',
+                              dataIndex: '',
+                              key: 'x',
+                              render: () => <a>Delete</a>,
+                              onClick: {deleteIngredient}
+                            },
+                        ]}
+                        dataSource={ingredientlist}
+                    />
+            </ul>
+        </div>
     );
 }
