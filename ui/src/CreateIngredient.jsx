@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export default function CreateRecipe({ API_URL }) {
+export default function CreateIngredient({ API_URL }) {
     const [name, setName] = useState('');
     const [amount, setAmount] = useState('');
 
@@ -20,11 +20,7 @@ export default function CreateRecipe({ API_URL }) {
     }
 
     return (
-        <form
-            className="form-container"
-            onSubmit={handleSubmit}
-            style={{ maxwidth: 600 }}
-        >
+        <form className="form-container" style={{ maxWidth: 600 }}>
             <input
                 type="text"
                 placeholder="Ingredient"
@@ -38,7 +34,9 @@ export default function CreateRecipe({ API_URL }) {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
             />
-            <button type="submit">Add Ingredient</button>
+            <button type="submit" onClick={handleSubmit}>
+                Add Ingredient
+            </button>
         </form>
     );
 }

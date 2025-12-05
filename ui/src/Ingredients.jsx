@@ -4,7 +4,7 @@ import { InputNumber, Table } from 'antd';
 export default function Ingredients({ API_URL, refreshTrigger }) {
     const [ingredientlist, setIngredientList] = useState([]);
 
-    //The Ingredient to poison Kuzko
+    // The Ingredient to poison Kuzko
     async function fetchIngredients() {
         const response = await fetch(`${API_URL}/ingredients`);
         const data = await response.json();
@@ -24,7 +24,7 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
         fetchIngredients();
     }
 
-    //Change Ingredient
+    // Change Ingredient
     async function updateIngredient(ingredientId) {
         await fetch(`${API_URL}/ingredients/${ingredientId}`, {
             method: 'PATCH',
@@ -39,6 +39,8 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
         <div className="recipes-container">
             <ul>
                 <Table
+                    dataSource={ingredientlist}
+                    rowKey="id"
                     columns={[
                         { title: 'Name', dataIndex: 'name', key: 'name' },
                         { title: 'Amount', dataIndex: 'amount', key: 'amount' },
@@ -46,12 +48,17 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
                             title: 'Delete',
                             dataIndex: '',
                             key: 'x',
-                            render: () => <a>Delete</a>,
-                            onClick: { deleteIngredient },
+                            render: (_, ingredient) => (
+                                <a
+                                    onClick={() =>
+                                        deleteIngredient(ingredient.id)
+                                    }
+                                >
+                                    Delete
+                                </a>
+                            ),
                         },
                     ]}
-                    dataSource={ingredientlist}
-                    rowKey="id"
                 />
             </ul>
         </div>
