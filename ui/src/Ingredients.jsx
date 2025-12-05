@@ -49,7 +49,11 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
                             dataIndex: '',
                             key: 'x',
                             render: (_, ingredient) => (
-                                <a onClick={() => deleteIngredient(ingredient.id)}>
+                                <a
+                                    onClick={() =>
+                                        deleteIngredient(ingredient.id)
+                                    }
+                                >
                                     Delete
                                 </a>
                             ),
