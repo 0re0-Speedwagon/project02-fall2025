@@ -23,11 +23,13 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from models import Base, Ingredient, Recipe
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.future import select
 from sqlalchemy.orm import sessionmaker
+
+from models import Base, Ingredient, Recipe
+
 
 # Step 2: Load environment variables from .env file
 # Looks for .env file in current directory and parent directories
