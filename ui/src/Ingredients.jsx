@@ -40,8 +40,8 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
             <ul>
                 <Table
                     columns={[
-                        { title: 'Name', dataIndex: 'name', key: 'id' },
-                        { title: 'Amount', dataIndex: 'amount', key: 'id' },
+                        { title: 'Name', dataIndex: 'name', key: 'name' },
+                        { title: 'Amount', dataIndex: 'amount', key: 'amount' },
                         {
                             title: 'Delete',
                             dataIndex: '',
@@ -51,6 +51,7 @@ export default function Ingredients({ API_URL, refreshTrigger }) {
                         },
                     ]}
                     dataSource={ingredientlist}
+                    rowKey="id"
                 />
             </ul>
         </div>

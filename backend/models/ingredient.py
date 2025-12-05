@@ -11,6 +11,6 @@ class Ingredient(Base):
 
     id = Column(Integer, primary_key=True, index=True)  # This becomes a column
     name = Column(String, nullable=False)
-    amount = Column(Integer, nullable=True)
+    amount = Column(Integer, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
