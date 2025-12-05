@@ -37,7 +37,9 @@ load_dotenv()
 DATABASE_URL = os.getenv('DATABASE_URL')
 engine = create_async_engine(DATABASE_URL, echo=False)
 AsyncSessionLocal = sessionmaker(
-    engine, class_=AsyncSession, expire_on_commit=False
+    engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
 )
 
 
@@ -150,7 +152,10 @@ async def get_recipe(recipe_id: int, db: AsyncSession = Depends(get_db)):
 
 
 @app.post('/recipes', response_model=RecipeResponse, status_code=201)
-async def create_recipe(recipe: RecipeCreate, db: AsyncSession = Depends(get_db)):
+async def create_recipe(
+    recipe: RecipeCreate,
+    db: AsyncSession = Depends(get_db),
+):
     db_recipe = Recipe(**recipe.dict())
     db.add(db_recipe)
     await db.commit()
@@ -200,7 +205,8 @@ async def get_all_ingredients(db: AsyncSession = Depends(get_db)):
 
 @app.get('/ingredients/{ingredient_id}', response_model=IngredientResponse)
 async def get_ingredient(
-    ingredient_id: int, db: AsyncSession = Depends(get_db)
+    ingredient_id: int,
+    db: AsyncSession = Depends(get_db),
 ):
     result = await db.execute(
         select(Ingredient).where(Ingredient.id == ingredient_id)
@@ -213,7 +219,8 @@ async def get_ingredient(
 
 @app.post('/ingredients', response_model=IngredientResponse, status_code=201)
 async def create_ingredient(
-    ingredient: IngredientCreate, db: AsyncSession = Depends(get_db)
+    ingredient: IngredientCreate,
+    db: AsyncSession = Depends(get_db),
 ):
     db_ingredient = Ingredient(**ingredient.dict())
     db.add(db_ingredient)
@@ -247,7 +254,8 @@ async def patch_ingredient(
 
 @app.delete('/ingredients/{ingredient_id}', status_code=204)
 async def delete_ingredient(
-    ingredient_id: int, db: AsyncSession = Depends(get_db)
+    ingredient_id: int,
+    db: AsyncSession = Depends(get_db),
 ):
     result = await db.execute(
         select(Ingredient).where(Ingredient.id == ingredient_id)
