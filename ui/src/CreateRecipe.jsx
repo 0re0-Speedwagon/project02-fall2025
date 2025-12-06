@@ -64,11 +64,7 @@ export default function CreateRecipe({ API_URL, onRecipeCreated }) {
             >
                 <InputNumber initialvalues={0} />
             </Form.Item>
-            <Button
-                type="submit"
-                onClick={handleSubmit}
-                maxwidth="32px"
-            >
+            <Button type="submit" onClick={handleSubmit} maxwidth="32px">
                 Create New Recipe
             </Button>
         </Form>
