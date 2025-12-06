@@ -27,6 +27,11 @@ from fastapi import (
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from models import (
+    Base,
+    Ingredient,
+    Recipe,
+)
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
@@ -34,12 +39,6 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.future import select
 from sqlalchemy.orm import sessionmaker
-
-from models import (
-    Base,
-    Ingredient,
-    Recipe,
-)
 
 # Step 2: Load environment variables from .env file
 # Looks for .env file in current directory and parent directories
@@ -421,6 +420,7 @@ async def delete_ingredient(ingredient_id: int, db: AsyncSession = Depends(get_d
 
     return None
 
+
 # Step 8: Serve static files (frontend) in production
 # This must come AFTER all API routes so API routes are matched first
 # Check if static directory exists (production build)
@@ -445,6 +445,7 @@ if os.path.exists(static_dir):
         if os.path.exists(index_path):
             return FileResponse(index_path)
         raise HTTPException(status_code=404, detail="Frontend not found")
+
 
 # Step 9: Run the server
 # This code only runs if you execute the file directly (not if imported)
