@@ -27,20 +27,16 @@ export default function CreateRecipe({ API_URL, onRecipeCreated }) {
 
     return (
         <Form
-            className="form-container"
+            className="iform-container"
             labelCol={{ span: 8 }}
             wrapperCol={{ span: 16 }}
             style={{ maxwidth: 600 }}
-            autoComplete="off"
         >
             <Form.Item
                 label="Recipe Name"
                 name="title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                rules={[
-                    { required: true, message: 'Please input recipe title!' },
-                ]}
             >
                 <Input />
             </Form.Item>
@@ -49,12 +45,6 @@ export default function CreateRecipe({ API_URL, onRecipeCreated }) {
                 name="ingredients"
                 value={ingredients}
                 onChange={(e) => setIngredients(e.target.value)}
-                rules={[
-                    {
-                        required: true,
-                        message: 'Please input recipe ingredients!',
-                    },
-                ]}
             >
                 <Input />
             </Form.Item>
@@ -63,9 +53,6 @@ export default function CreateRecipe({ API_URL, onRecipeCreated }) {
                 name="steps"
                 value={steps}
                 onChange={(e) => setSteps(e.target.value)}
-                rules={[
-                    { required: true, message: 'Please input recipe steps!' },
-                ]}
             >
                 <Input />
             </Form.Item>
@@ -74,19 +61,11 @@ export default function CreateRecipe({ API_URL, onRecipeCreated }) {
                 name="cooktime"
                 value={cookTime}
                 onChange={(e) => setCookTime(e.target.value)}
-                rules={[
-                    {
-                        required: true,
-                        message: 'Please input recipe cook time!',
-                    },
-                ]}
             >
                 <InputNumber initialvalues={0} />
             </Form.Item>
-
             <Button
-                type="primary"
-                htmlType="submit"
+                type="submit"
                 onClick={handleSubmit}
                 maxwidth="32px"
             >
