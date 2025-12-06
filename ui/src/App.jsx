@@ -15,7 +15,7 @@ const headerStyle = {
     height: 86,
     paddingInline: 48,
     lineHeight: '64px',
-    backgroundColor: '#0d4a16ff',
+    backgroundColor: '#120085ff',
 };
 
 //Content
@@ -24,8 +24,8 @@ const contentStyle = {
     fontSize: 24,
     minHeight: 120,
     lineHeight: '60px',
-    color: '#ffffffff',
-    backgroundColor: '#7b0e0eff',
+    color: '#000000ff',
+    backgroundColor: '#9f9f9fff',
 };
 
 //Sider
@@ -34,7 +34,7 @@ const siderStyle = {
     fontSize: 24,
     lineHeight: '60px',
     color: '#fff',
-    backgroundColor: '#a58700ff',
+    backgroundColor: '#6c55ffff',
 };
 
 //Footer

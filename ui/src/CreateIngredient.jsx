@@ -28,7 +28,6 @@ export default function CreateIngredient({ API_URL, onIngredientCreated }) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Ingredient"
-                    style={{ width: 300 }}
                 />
             </Form.Item>
             <Form.Item>
@@ -36,7 +35,6 @@ export default function CreateIngredient({ API_URL, onIngredientCreated }) {
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="Amount"
-                    style={{ width: 300 }}
                 />
             </Form.Item>
             <Button type="submit" onClick={handleSubmit}>

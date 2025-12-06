@@ -32,7 +32,7 @@ span {
 .form-container {
     margin: 30px auto;
     padding: 20px;
-    background-color: #ff6e6e;
+    background-color: #6c55ffff;
     border-radius: 5px;
     display: flex;
     flex-direction: column;
@@ -40,17 +40,33 @@ span {
     max-width: 90%;
 }
 
-.form-container input {
-    padding: 10px;
-    border: 1px solid #ccc;
+.iform-container {
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #9f9f9fff;
     border-radius: 5px;
-    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 90%;
 }
 
 .form-container button {
     padding: 10px 20px;
-    background-color: rgb(50, 80, 170);
-    color: black;
+    background-color: #120085ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 32;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.iform-container button {
+    padding: 10px 20px;
+    background-color: #120085ff;
+    color: #ffffff;
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -61,19 +77,6 @@ span {
 
 .form-container button:hover {
     background-color: rgb(201, 0, 0);
-}
-
-button {
-    padding: 5px 10px;
-    background-color: rgb(50, 80, 170);
-    color: white;
-    border: none;
-    border-radius: 3px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #cc0000;
 }
 
 .side-note {
