@@ -308,32 +308,6 @@ async def delete_recipe(recipe_id: int, db: AsyncSession = Depends(get_db)):
     return None
 
 
-# Step 8: Serve static files (frontend) in production
-# This must come AFTER all API routes so API routes are matched first
-# Check if static directory exists (production build)
-static_dir = os.path.join(os.path.dirname(__file__), "..", "static")
-if os.path.exists(static_dir):
-    # Mount static files (CSS, JS, images, etc.)
-    app.mount(
-        "/assets",
-        StaticFiles(directory=os.path.join(static_dir, "assets")),
-        name="assets",
-    )
-
-    # Serve index.html for all non-API routes (SPA routing)
-    # This catch-all route must be last so API routes take precedence
-    @app.get("/{full_path:path}")
-    async def serve_spa(full_path: str):
-        """
-        Serve the React app for all non-API routes.
-        This allows React Router to handle client-side routing.
-        """
-        index_path = os.path.join(static_dir, "index.html")
-        if os.path.exists(index_path):
-            return FileResponse(index_path)
-        raise HTTPException(status_code=404, detail="Frontend not found")
-
-
 # READ: Get all ingredients
 @app.get("/ingredients", response_model=List[IngredientResponse])
 async def get_all_ingredients(db: AsyncSession = Depends(get_db)):
@@ -446,6 +420,32 @@ async def delete_ingredient(ingredient_id: int, db: AsyncSession = Depends(get_d
     await db.commit()
 
     return None
+
+
+# Step 8: Serve static files (frontend) in production
+# This must come AFTER all API routes so API routes are matched first
+# Check if static directory exists (production build)
+static_dir = os.path.join(os.path.dirname(__file__), "..", "static")
+if os.path.exists(static_dir):
+    # Mount static files (CSS, JS, images, etc.)
+    app.mount(
+        "/assets",
+        StaticFiles(directory=os.path.join(static_dir, "assets")),
+        name="assets",
+    )
+
+    # Serve index.html for all non-API routes (SPA routing)
+    # This catch-all route must be last so API routes take precedence
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        """
+        Serve the React app for all non-API routes.
+        This allows React Router to handle client-side routing.
+        """
+        index_path = os.path.join(static_dir, "index.html")
+        if os.path.exists(index_path):
+            return FileResponse(index_path)
+        raise HTTPException(status_code=404, detail="Frontend not found")
 
 
 # Step 9: Run the server
